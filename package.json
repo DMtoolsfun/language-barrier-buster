@@ -1,0 +1,31 @@
+{
+  "name": "language-barrier-buster",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "nodemon apps/api/server.js",
+    "dev:web": "nodemon apps/web/server.js",
+    "start": "concurrently -n api,web -c green,cyan \"npm run start:api\" \"npm run start:web\"",
+    "start:api": "node apps/api/server.js",
+    "start:web": "node apps/web/server.js",
+    "build": "echo \"No build step required for vanilla HTML/JS Express app.\"",
+    "lint": "eslint \"apps/**/*.js\" \"packages/**/*.js\"",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "morgan": "^1.10.0",
+    "openai": "^4.104.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "eslint": "^8.57.1",
+    "nodemon": "^3.1.10",
+    "prettier": "^3.5.3"
+  }
+}

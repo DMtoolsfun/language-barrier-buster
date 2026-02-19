@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Barrier Buster</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Language Barrier Buster</h1>
+
+      <form id="lbb-form" class="panel">
+        <label>
+          Original input
+          <textarea id="inputText" rows="5" placeholder="Type text in any language" required></textarea>
+        </label>
+
+        <label>
+          Tone
+          <select id="tone">
+            <option value="friendly">friendly</option>
+            <option value="professional">professional</option>
+            <option value="casual">casual</option>
+          </select>
+        </label>
+
+        <label>
+          User language
+          <input id="userLanguage" value="en" />
+        </label>
+
+        <label>
+          Keep untranslated (optional, comma-separated)
+          <input id="keepUntranslated" placeholder="OpenAI, product names" />
+        </label>
+
+        <button id="submitButton" type="submit">Process</button>
+      </form>
+
+      <p id="error" class="error hidden"></p>
+
+      <section id="result" class="panel output hidden">
+        <h2>Output</h2>
+        <p><strong>Detected language:</strong> <span id="detectedLanguage"></span></p>
+        <p><strong>Translated input (user language):</strong> <span id="inputInUserLanguage"></span></p>
+
+        <div>
+          <h3>Response in user language</h3>
+          <p id="responseInUserLanguage"></p>
+          <button id="copyUserResponse" type="button">Copy</button>
+        </div>
+
+        <div>
+          <h3>Response in original language</h3>
+          <p id="responseInOriginalLanguage"></p>
+          <button id="copyOriginalResponse" type="button">Copy</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
